@@ -1,0 +1,582 @@
+/* Start Global Rules  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    --section-padding: 60px; 
+    --main-color: #2196F3;
+    --main-color-alt: #1787e0;
+    --section-color: #ececec;
+    --transition: 0.3s;
+}
+
+body {
+    text-transform: capitalize;
+    font-family:'Cairo', sans-serif;
+    position: relative;
+    background: #f4f7fb;
+    color: #333;
+    transition: background-color 0.5s ease;
+}
+
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Start Header */
+.header {
+    background-color: white;
+    box-shadow: 0 0 10px #ddd;
+    position: relative;
+    margin-top: -21px;
+}
+.header .container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.header .container .logo .image {
+    width: fit-content;
+    height: fit-content;
+}
+
+.header .container .logo .image img {
+    width: 100px;
+    height: 73px;
+}
+
+@media (max-width:767px) {
+    .header .container .logo {
+        width: 100%;
+        height: 70px;
+    }
+
+    .header .container .main-nav {
+        margin: auto;
+    }
+}
+
+.header .container .main-nav {
+    display: flex;
+}
+
+.header .container .main-nav > li > a {
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    height: 76px;
+    position: relative;
+    color: black;
+    padding: 0 30px;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+@media (max-width:767px) {
+    .header .container .main-nav > li > a {
+        padding: 10px;
+        font-size: 14px;
+        height: 40px;
+
+    }
+}
+
+.header .container .main-nav > li > a::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background-color: var(--main-color);
+    top: 0;
+    left: -100%;
+    transition: var(--transition);
+}
+
+.header .container .main-nav > li > a:hover {
+    color: var(--main-color);
+    background-color: #fafafa;
+}
+
+.header .container .main-nav > li > a:hover::before {
+    left: 0;
+}
+/* End Header */
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding-top: 20px;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: #ecf0f1;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+    animation: fadeIn 1.5s ease;
+}
+
+/* Chart containers */
+.chart-container {
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 10px;
+    padding: 25px;
+    border-radius: 12px;
+    flex: 1 1 45%;
+    max-width: 48%;
+    height: 400px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width:670px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .chart-container {
+        max-width: 100%;
+    }
+}
+
+
+
+.chart-container:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.chart-container h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.chart-container:hover h3 {
+    color: #2980b9;
+}
+
+canvas {
+    width: 100% !important;
+    height: 300px !important;
+    border-radius: 8px;
+}
+
+
+/* Animation for fade-in */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* General Styling */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+}
+
+header button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: #555;
+}
+
+.sidebar {
+    width: 200px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #333;
+    color: #fff;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #fff;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background-color: #444;
+}
+
+.main-content {
+    margin-left: 220px;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.chart-container {
+    width: 48%;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* الكرت المكبر */
+.fullscreen-card {
+    position: fixed;
+    top: 50%; /* تحديد الموقع من الأعلى */
+    left: 50%; /* تحديد الموقع من اليسار */
+    width: 100vw; /* عرض 100% من الشاشة */
+    height: 100vh; /* ارتفاع 100% من الشاشة */
+    transform: translate(-50%, -50%); /* تحريك الكرت إلى المنتصف */
+    background-color: white;
+    z-index: 9999; /* التأكد من أنه فوق جميع العناصر */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    border-radius: 0; /* إزالة الحواف الدائرية */
+    padding: 0; /* إزالة المسافة الداخلية */
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* لضمان أن المحتوى في وسط الشاشة */
+    align-items: center; /* لضمان أن المحتوى في وسط الشاشة */
+    transition: all 0.4s ease-in-out;
+}
+
+
+
+
+/* طبقة المخطط */
+.fullscreen-card canvas {
+    flex: 1; /* يشغل المخطط كل المساحة المتاحة */
+    max-height: 75vh; /* ارتفاع مناسب */
+}
+
+/* التعليمات الإرشادية */
+.fullscreen-instructions {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #333;
+    margin-top: 10px;
+    font-family: 'Roboto', sans-serif;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+/* Media Queries */
+
+/* الأجهزة الصغيرة (الهواتف المحمولة) */
+@media (max-width: 600px) {
+    .sidebar {
+        width: 180px;
+        padding-top: 10px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        gap: 15px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    footer {
+        position: static;
+        padding: 10px;
+    }
+}
+
+/* الأجهزة متوسطة الحجم (الأجهزة اللوحية) */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    .chart-container {
+        width: 48%;
+    }
+}
+
+/* أجهزة اللابتوب والشاشات الكبيرة */
+@media (min-width: 900px) {
+    .sidebar {
+        width: 250px;
+    }
+
+    .main-content {
+        margin-left: 250px;
+        padding: 30px;
+    }
+
+    .container {
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+}
+
+/* للأجهزة الصغيرة (مثل الهواتف الذكية) */
+@media (max-width: 480px) {
+    body {
+    font-size: 14px;
+    margin: 10px;
+    }
+
+    .container {
+    width: 100%;
+    }
+    }
+/* إخفاء الشريط الجانبي بشكل افتراضي */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: -250px; /* الإخفاء خارج الشاشة */
+    height: 100%;
+    padding-top: 20px;
+    transition: left 0.3s ease;
+}
+
+/* عرض الشريط الجانبي عندما يكون مفعل */
+.sidebar.show {
+    left: 0; /* إظهار الشريط */
+}
+
+/* زر التبديل */
+#toggle-sidebar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+#toggle-sidebar:hover {
+    background-color: #3498db;
+}
+
+
+/* الشريط الجانبي */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: -250px; /* إخفاء الشريط الجانبي بشكل افتراضي */
+    height: 100%;
+    padding-top: 20px;
+    transition: left 0.3s ease;
+}
+
+/* عرض الشريط الجانبي عند تفعيل الكلاس .show */
+.sidebar.show {
+    left: 0;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    margin-left: 0;
+    transition: margin-left 0.3s ease;
+    padding: 20px;
+}
+
+/* عندما يظهر الشريط الجانبي، يتقلص المحتوى الرئيسي */
+.main-content.sidebar-visible {
+    margin-left: 250px; /* المسافة التي سيأخذها الشريط الجانبي */
+}
+
+.container {
+    margin: 20px 0;
+}
+
+/* تصميم الزر */
+#toggle-sidebar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+#toggle-sidebar:hover {
+    background-color: #3498db;
+}
+
+
+/* تصميم الزر */
+#toggle-sidebar {
+    position: fixed; /* تحديد الموقع الثابت */
+    top: 10px; /* المسافة من الأعلى (قرب الزاوية) */
+    left: 10px; /* المسافة من اليسار (قرب الزاوية) */
+    background-color: transparent; /* خلفية شفافة */
+    border: none; /* بدون حدود */
+    padding: 8px; /* المسافة داخل الزر */
+    cursor: pointer; /* تغيير المؤشر عند التمرير */
+    z-index: 1000; /* وضع الزر فوق المحتوى */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+/* تغيير اللون عند التمرير على الزر */
+#toggle-sidebar:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* تأثير التمرير */
+}
+
+/* تصميم الأيقونة الثلاثية الخطوط */
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 16px; /* تقليل ارتفاع الأيقونة */
+    width: 22px;  /* تقليل عرض الأيقونة */
+}
+
+.line {
+    height: 3px; /* تقليل ارتفاع كل خط */
+    background-color: #2980b9; /* اللون الأساسي للخطوط */
+    border-radius: 2px; /* جعل الحواف دائرية */
+    transition: all 0.3s ease;
+}
+
+/* تأثير التمرير على الخطوط */
+#toggle-sidebar:hover .line {
+    background-color: #3498db; /* تغيير اللون عند التمرير */
+}
+
+/* إضافة مسافة بين محتوى الصفحة من أعلى ليتجنب تداخل الزر مع المحتوى */
+.main-content {
+    padding-top: 50px; /* إضافة مسافة على المحتوى حتى لا يتداخل مع الزر */
+}
+
+
+
+
+
+
+#Daily-Electricity-Consumption .id-input {
+    margin-top: 15px;
+    text-align: center;
+}
+
+#dayIdInput {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 120px;
+    margin-right: 10px;
+}
+
+#fetchDayDataButton {
+    padding: 8px 16px;
+    font-size: 16px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#fetchDayDataButton:hover {
+    background-color: #0056b3;
+}

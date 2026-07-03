@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Electricity Usage</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f4f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            --main-color: #2196F3;
+            --transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            }
+        /* Start Header */
+        .header {
+            background-color: white;
+            box-shadow: 0 0 10px #ddd;
+            position: relative;
+            width: 100%;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .header .container .logo .image {
+            width: fit-content;
+            height: fit-content;
+        }
+
+        .header .container .logo .image img {
+            width: 100px;
+            height: 73px;
+        }
+
+        @media (max-width:767px) {
+            .header .container .logo {
+                width: 100%;
+                height: 70px;
+            }
+
+            .header .container .main-nav {
+                margin: auto;
+            }
+        }
+
+        .header .container .main-nav {
+            display: flex;
+        }
+
+        .header .container .main-nav > li > a {
+            display: flex;
+            justify-self: center;
+            align-items: center;
+            height: 76px;
+            position: relative;
+            color: black;
+            padding: 0 30px;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        @media (max-width:767px) {
+            .header .container .main-nav > li > a {
+                padding: 10px;
+                font-size: 14px;
+                height: 40px;
+
+            }
+        }
+
+        .header .container .main-nav > li > a::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background-color: var(--main-color);
+            top: 0;
+            left: -100%;
+            transition: var(--transition);
+        }
+
+        .header .container .main-nav > li > a:hover {
+            color: var(--main-color);
+            background-color: #fafafa;
+        }
+
+        .header .container .main-nav > li > a:hover::before {
+            left: 0;
+        }
+        /* End Header */
+
+        h1 {
+            color: #2196F3;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        canvas {
+            background: #ffffff;
+            border: 2px solid #2196F3;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 95%;
+        }
+
+        .buttons-container {
+            margin-top: 20px;
+        }
+
+        .button {
+            background-color: #2196F3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background-color: #132485;
+            transform: scale(1.05);
+        }
+
+        #alertMessage {
+            color: red;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <a href="" class="logo">
+                <div class="image"><img src="../static/img/logo 2.png" alt=""></div>
+            </a>
+            <ul class="main-nav">
+                <li><a href="home-english">Home</a></li>
+                <li><a href="tips-english">Tips</a></li>
+                <li><a href="calc-english">Calculator</a></li>
+                <li><a href="real_life">Real life</a></li>
+            </ul>
+        </div>
+    </div>
+    <h1>Real-Time Electricity Usage</h1>
+    <canvas id="realTimeChart" width="400px" height="150px"></canvas>
+    
+    <!-- رسالة تحذيرية نصية -->
+    <div id="alertMessage">Warning: Sudden increase in electricity usage detected!</div>
+    <div id="noConsumptionButton" style="display: none; color: red; font-weight: bold; margin-top: 10px;">
+        تحذير: لا يوجد سحب كهرباء! قد تكون هناك مشكلة.
+    </div>
+    
+
+    <!-- أزرار لتغيير نوع المخطط -->
+    <div class="buttons-container">
+        <button class="button" onclick="changeChartType('line')">Line Chart</button>
+        <button class="button" onclick="changeChartType('bar')">Bar Chart</button>
+        <button class="button" onclick="toggleAutoUpdate()">Pause Update</button>
+        <button class="button" onclick="downloadChart()">Download Chart</button>
+        <button class="button" onclick="simulateSuddenIncrease()" onclick="sendEmailIn()">Simulate Sudden Increase</button> <!-- زر الزيادة المفاجئة -->
+        <button class="button" id="noConsumptionButton" onclick="simulateNoConsumption(); sendEmailNOEl();">Simulation no electricity</button>
+
+    </div>
+
+    <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <script >
+        (function(){
+            emailjs.init({
+            publicKey: "aGuqPs6QGb3-5eLhs",
+                            });
+                    })();
+
+        function  sendEmailNoEl(){
+            let parms = {
+            name:"ahmad",
+            email:"ahmadgazala09@gmail.com",
+            message:"نود إعلامك بأنه لم يتم رصد أي استهلاك للكهرباء  خلال الفترة الأخيرة. قد يشير هذا إلى أن الأجهزة الكهربائية في المكان مغلقة أو لا تعمل حالياً. الاستهلاك الحالي: لا يوجد استهلاك ملحوظ إذا كانت الأجهزة تعمل عادة في هذا الوقت من اليوم أو إذا كنت بحاجة إلى استهلاك الكهرباء، يرجى التأكد من أنها قيد التشغيل أو فحص الاتصال بالطاقة."
+            }
+            emailjs.send('service_c3alr58', 'template_6iefsbq', parms)
+        }
+
+
+        function sendEmailIn(){
+            let parms = {
+            name:"ahmad",
+            email:"ahmadgazala09@gmail.com",
+            message:
+            "نود إعلامك بأنه تم رصد استهلاك غير طبيعي للكهرباء   قد يشير هذا إلى وجود جهاز يعمل بشكل غير طبيعي أو استهلاك مفرط للطاقة   ننصحك بالتحقق من الأجهزة الكهربائية في المنطقة المعنية لضمان عدم وجود مشاكل قد تؤدي إلى استهلاك مفرط للطاقة."
+            }
+            emailjs.send('service_c3alr58', 'template_6iefsbq', parms)
+        }
+    </script>
+    <script>      
+      // تعريف فترة الزمن التي سيتم خلالها الاحتفاظ بالبيانات (مثلاً 2 دقيقة = 120000 ملي ثانية)
+    const dataRetentionTime = 120000; // 2 دقائق
+
+    // دالة لإزالة البيانات القديمة
+    function removeOldData() {
+        const currentTime = new Date().getTime(); // الوقت الحالي
+        const thresholdTime = currentTime - dataRetentionTime; // تحديد الحد الزمني للمحافظة على البيانات
+
+        // إزالة البيانات القديمة التي تجاوزت الحد الزمني
+        while (data.labels.length > 0 && data.labels[0] < thresholdTime) {
+            data.labels.shift(); // إزالة أول نقطة بيانات (القديمة)
+            data.datasets[0].data.shift(); // إزالة القيمة المقابلة لها
+        }
+    }
+
+    // دالة لتحديث المخطط
+    function updateChart() {
+        const currentTime = new Date().getTime(); // الوقت الحالي
+        const newData = generateRandomData(); // قم بإنشاء بيانات جديدة
+
+        // إضافة بيانات جديدة مع الوقت
+        data.labels.push(currentTime); 
+        data.datasets[0].data.push(newData.current);
+
+        // إزالة البيانات القديمة إذا تجاوزت 2 دقيقة
+        removeOldData();
+
+        // تحديث المخطط
+        realTimeChart.update();
+    }
+
+    // توليد بيانات عشوائية (يمكنك استبدال هذه الدالة ببيانات حقيقية)
+    function generateRandomData() {
+        return {
+            current: Math.random() * 10 + 5 // توليد قيمة تيار عشوائية بين 5 و 15
+        };
+    }
+
+    // مثال لتحديث المخطط كل ثانية
+    setInterval(updateChart, 1000); // تحديث البيانات كل ثانية
+
+        // وظيفة لتوليد بيانات استهلاك الكهرباء بشكل واقعي
+        function generateRealisticData() {
+            const baseCurrent = 2.22 * 1000; // استهلاك الكهرباء في الساعة بالواط (2.22 كيلو واط)
+            const randomVariation = (Math.random() * 800 - 400); // تغيير عشوائي بين -400 و +400 واط
+            const current = baseCurrent + randomVariation; // تيار الكهرباء بالواط (بين 1800 و 2600 واط)
+            
+            const voltage = 220; // جهد المنزل بالـفولت
+            const currentInAmps = (current / voltage).toFixed(2); // تحويل التيار إلى أمبير
+
+            const timestamp = new Date().toLocaleTimeString(); // الوقت الحالي
+            return { current: currentInAmps, timestamp };
+        }
+
+        // تحديث المخطط بالبيانات الجديدة
+        function updateChart() {
+            const newData = generateRealisticData();
+            data.labels.push(newData.timestamp); // إضافة الوقت
+            data.datasets[0].data.push(newData.current); // إضافة التيار
+
+            // عدم حذف البيانات القديمة
+            realTimeChart.update(); // تحديث المخطط
+        }
+
+        // تحديث البيانات كل ثانية
+        setInterval(updateChart, 1000);
+
+        // بيانات أولية
+        const data = {
+            labels: [], // المحاور الزمنية
+            datasets: [{
+                label: 'Electricity Usage (A)',
+                data: [], // بيانات التيار
+                borderColor: 'rgba(0, 74, 173, 1)', // لون الخط
+                backgroundColor: 'rgba(0, 74, 173, 0.2)', // لون التظليل
+                borderWidth: 2,
+                tension: 0.4 // يجعل المخطط ناعمًا
+            }]
+        };
+
+        // إعدادات المخطط الأولية
+        const config = {
+            type: 'line',
+            data: data,
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time (s)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            color: '#004aad'
+                        },
+                        ticks: {
+                            color: '#333'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Current (A)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            color: '#004aad'
+                        },
+                        ticks: {
+                            color: '#333'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 20 // أقصى تيار افتراضي
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#004aad', // لون نص التسمية
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // إنشاء المخطط
+        const ctx = document.getElementById('realTimeChart').getContext('2d');
+        let realTimeChart = new Chart(ctx, config);
+
+        let autoUpdate = true;
+
+        // دالة لتوليد بيانات عشوائية
+        function generateRandomData() {
+            const current = (Math.random() * 10 + 5).toFixed(2); // تيار بين 5 و15 أمبير
+            const timestamp = new Date().toLocaleTimeString(); // الوقت الحالي
+            return { current, timestamp };
+        }
+
+        // تحديث المخطط بالبيانات الجديدة
+        function updateChart() {
+            if (!autoUpdate) return;
+
+            const newData = generateRandomData();
+            data.labels.push(newData.timestamp); // إضافة الوقت
+            data.datasets[0].data.push(newData.current); // إضافة التيار
+
+            // عدم حذف البيانات القديمة
+            realTimeChart.update(); // تحديث المخطط
+        }
+
+        // تحديث البيانات كل ثانية
+        setInterval(updateChart, 1000);
+
+        // دالة لتغيير نوع المخطط
+        function changeChartType(type) {
+            // تدمير المخطط الحالي
+            realTimeChart.destroy();
+
+            // تحديث نوع المخطط في الإعدادات
+            config.type = type;
+
+            // إعادة إنشاء المخطط مع البيانات الجديدة
+            realTimeChart = new Chart(ctx, config);
+        }
+
+        // دالة لإيقاف التحديث التلقائي
+        function toggleAutoUpdate() {
+            autoUpdate = !autoUpdate;
+        }
+
+        // دالة لتحميل المخطط كصورة
+        function downloadChart() {
+    // تعيين خصائص الرسم البياني لتكون الخلفية بيضاء
+    realTimeChart.options.plugins.legend.labels.color = '#220'; // لون النص أسود لزيادة التباين
+    realTimeChart.options.scales.x.ticks.color = '#000'; // لون علامات المحور X
+    realTimeChart.options.scales.y.ticks.color = '#000'; // لون علامات المحور Y
+    realTimeChart.options.plugins.tooltip.backgroundColor = 'rgba(255, 255, 255, 0.9)'; // خلفية التلميحات بيضاء
+    realTimeChart.options.plugins.tooltip.titleColor = '#000'; // لون العنوان في التلميح أسود
+    realTimeChart.options.plugins.tooltip.bodyColor = '#000'; // لون نص التلميحات أسود
+
+    // تعيين خلفية الرسم البياني إلى أبيض
+    realTimeChart.options.backgroundColor = 'white';
+
+    // تحديث الرسم البياني بعد تعديل الخصائص
+    realTimeChart.update();
+
+    // تحميل الصورة بعد التحديث
+    const link = document.createElement('a');
+    link.href = realTimeChart.toBase64Image();
+    link.download = 'electricity_usage_chart.png';
+    link.click();
+}
+
+
+ // دالة لإظهار الرسالة النصية وتشغيل الصوت
+function showAlertMessage(message) {
+    const alertMessage = document.getElementById('alertMessage');
+    if (alertMessage) {
+        alertMessage.textContent = message;
+        alertMessage.style.display = 'block';
+
+
+        // إخفاء الرسالة بعد 5 ثوانٍ
+        setTimeout(() => {
+            alertMessage.style.display = 'none';
+        }, 5000);
+    } else {
+        console.warn('العنصر alertMessage غير موجود في الصفحة.');
+    }
+}
+// دالة لمحاكاة الزيادة المفاجئة في الاستهلاك
+function simulateSuddenIncrease() {
+    const suddenIncrease = 30; // تيار كهربائي مرتفع
+    const timestamp = new Date().toLocaleTimeString(); // الوقت الحالي
+
+    data.labels.push(timestamp); // إضافة الوقت
+    data.datasets[0].data.push(suddenIncrease); // إضافة القيمة
+
+    // تحديث المخطط
+    if (realTimeChart) {
+        realTimeChart.update();
+    } else {
+        console.error('كائن الرسم البياني realTimeChart غير موجود.');
+    }
+
+    // عرض الرسالة النصية
+    showAlertMessage('زيادة مفاجئة في استهلاك الكهرباء!', 'https://www.soundjay.com/button/beep-07.wav');
+
+    // مراقبة الاستهلاك وإرسال البريد الإلكتروني إذا كان هناك زيادة
+    monitorConsumption(suddenIncrease);
+}
+
+// دالة لمحاكاة عدم وجود سحب بالكهرباء
+function simulateNoConsumption() {
+    const noConsumptionData = {
+        current: 0,
+        timestamp: new Date().toLocaleTimeString()
+    };
+
+    data.labels.push(noConsumptionData.timestamp); // إضافة الوقت
+    data.datasets[0].data.push(noConsumptionData.current); // إضافة القيمة صفر
+
+    // تحديث المخطط
+    if (realTimeChart) {
+        realTimeChart.update();
+    } else {
+        console.error('كائن الرسم البياني realTimeChart غير موجود.');
+    }
+
+    // عرض الرسالة النصية
+    showAlertMessage('لا يوجد سحب للكهرباء حاليًا.', 'https://www.soundjay.com/button/beep-07.wav');
+
+    // مراقبة الاستهلاك وإرسال البريد الإلكتروني إذا كان الاستهلاك صفرًا
+    monitorConsumption(noConsumptionData.current);
+}
+
+// دالة لمراقبة الاستهلاك وإرسال البريد الإلكتروني عند الحاجة
+function monitorConsumption(currentConsumption) {
+    const consumptionThreshold = 24;  // حد الاستهلاك الأعلى (يمكنك تعديله حسب الحاجة)
+
+    // إذا كان الاستهلاك أكبر من الحد
+    if (currentConsumption > consumptionThreshold) {
+        const subject = 'تحذير: الاستهلاك تجاوز الحد';
+        const message = `لقد تجاوز الاستهلاك الحالي ${currentConsumption} (الحد المسموح هو ${consumptionThreshold}). يرجى التحقق من الأجهزة المتصلة.`;
+        sendEmailIn(subject, message);
+    }
+
+    // إذا كان الاستهلاك صفرًا
+    else if (currentConsumption === 0) {
+        const subject = 'تحذير: الاستهلاك صفر';
+        const message = 'تم تسجيل استهلاك صفر، قد تكون الأجهزة غير متصلة بشكل صحيح أو تم إيقافها.';
+        sendEmailNoEl(subject, message);
+    }
+}
+
+// دالة لإرسال البريد الإلكتروني
+
+    </script>
+
+</body>
+</html>

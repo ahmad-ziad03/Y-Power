@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="static/clac.css">
+    <link rel="stylesheet" href="static/normalize.css">
+    <link rel="stylesheet" href="static/arabic.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <script>
+        function calculateResult() {
+            // Get input values
+            const power = document.getElementById("device").value;
+            const hours = document.getElementById("hours").value;
+            const days = document.getElementById("days").value;
+            const tariff = document.getElementById("tariff").value;
+
+            // Ensure the values are numbers (decimals allowed)
+            const powerNum = parseFloat(power);
+            const hoursNum = parseFloat(hours) || 8;
+            const daysNum = parseFloat(days) || 30;
+            const tariffNum = parseFloat(tariff)/1000 || 0.05;
+
+            // Multiply inputs and double the result
+            const result = powerNum * hoursNum * daysNum * tariffNum;
+
+            // Display the result
+            document.getElementById("result").textContent = "النتيجة: " + result.toFixed(3) + " دينار اردني"; // Limit decimals to 2 places
+        }
+
+        function convertWattsToKilowatts() {
+            // Get the value in watts
+            const watts = document.getElementById("only-watt").value;
+
+            // Convert watts to kilowatts (1 kW = 1000 W)
+            const result = parseFloat(watts) / 1000;
+
+            // Display the result
+            if (!isNaN(result)) {
+                document.getElementById("conversion-result").textContent = `${watts} واط = ${result.toFixed(3)} كيلو واط`;
+            } else {
+                document.getElementById("conversion-result").textContent = "الرجاء إدخال قيمة صحيحة";
+            }
+        }
+
+        function convertKilowattsToWatts() {
+            // Get the value in kilowatts
+            const kilowatts = document.getElementById("kw").value;
+
+            // Convert kilowatts to watts (1 kW = 1000 W)
+            const result = parseFloat(kilowatts) * 1000;
+
+            // Display the result
+            if (!isNaN(result)) {
+                document.getElementById("conversion-result").textContent = `${kilowatts} كيلو واط = ${result.toFixed(0)} واط`;
+            } else {
+                document.getElementById("conversion-result").textContent = "الرجاء إدخال قيمة صحيحة ";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <a href="" class="logo">
+                <div class="image"><img src="../static/img/logo 2.png" alt=""></div>
+            </a>
+            <ul class="main-nav">
+                <li><a href="/">الصفحة الرئيسية</a></li>
+                <li><a href="tips-arabic">النصائح</a></li>
+                <li><a href="#register">التسجيل و تسجيل الدخول</a></li>
+                <li><a href="calc-english"> english</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="introduction" id="intro">
+        <div class="special-heading">
+            <h1>الهدف</h1>
+        </div>
+        <div class="container">
+            <div class="text">
+                <p>تم تصميم هذه الآلة الحاسبة لمساعدة المستخدمين على تقدير
+                    التكلفة التقريبية للكهرباء التي تستهلكها أجهزتهم.
+                    من خلال إدخال تفاصيل مثل مقدار استهلاك الطاقة للجهاز
+                    و مدة الاستخدام، يمكن للمستخدمين الحصول على فهم أوضح
+                    لنفقات الطاقة الخاصة بهم. تهدف هذه الأداة إلى تعزيز الوعي بالطاقة، 
+                    وتمكين المستخدمين من اتخاذ قرارات مستنيرة بشأن استهلاكهم للكهرباء
+                    وتحديد الفرص لتوفير تكاليف الطاقة.</p>
+            </div>
+        </div>
+    </div>
+    <div class="cap">
+        <div class="container">
+            <p>اسعار تعرفة الكهرباء (فلس / كيلو واط * ساعة) :</p>
+        </div>
+    </div>
+    <div class="instractions">
+        <div class="container">
+            <div class="table">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">المنزلي التعرفة الكهربائية الجديدة ( المدعومة )</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>من 1-300 كيلو واط * ساعة شهريا</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>من 301-600 كيلو واط * ساعة شهريا</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>أكثر من 600 كيلو واط * *ساعة شهريا</td>
+                            <td>200</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">المنزلي التعرفة الكهربائية الجديدة ( غير المدعومة ) </th>
+                        </tr>
+                        <tr>
+                            <td>من 1- 1000 كيلو واط ساعة شهريا</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td> أكثر من 1000  كيلو واط ساعة شهريا</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2"> تعرفة عداد الخدمات المنزلي</th>
+                        </tr>
+                        <tr>
+                            <td>من 1-300 كيلو واط ساعة شهريا</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>من 301-600 كيلو واط ساعة شهريا</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td> أكثر من 600  كيلو واط ساعة شهريا</td>
+                            <td>200</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2"> تعرفة عداد الخدمات التجاري</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>من 1 – 2000 كيلو واط ساعة شهريا</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>أكثر من 2000 كيلو واط ساعة شهريا</td>
+                            <td>152</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">تعرفة المشتركين التجاريين</th>
+                        </tr>
+                        <tr>
+                            <td>من 1 – 2000 كيلو واط ساعة شهريا</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>أكثر من 2000 كيلو واط ساعة شهريا</td>
+                            <td>152</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2"> تعرفة الصناعيون الصغار</th>
+                        </tr>
+                        <tr>
+                            <td>من 1 – 10000 كيلو واط ساعة شهريا</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <td>أكثر من 10000 كيلو واط ساعة شهريا</td>
+                            <td>68</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">تعرفة المشتركين الصناعيين المتوسطين</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصناعي المتوسط (وقت الذروة)</td>
+                            <td>79</td>
+                        </tr>
+                        <tr>
+                            <td>الصناعي المتوسط ( ذروة جزئية)</td>
+                            <td>69</td>
+                        </tr>
+                        <tr>
+                            <td>الصناعي المتوسط (خارج أوقات الذروة )</td>
+                            <td>59</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">الزراعة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>التزويد النهاري </td>
+                            <td>55</td>
+                        </tr>
+                        <tr>
+                            <td>التزويد الليلي</td>
+                            <td>49</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">الفنادق </th>
+                        </tr>
+                        <tr>
+                            <td>التزويد النهاري</td>
+                            <td>82</td>
+                        </tr>
+                        <tr>
+                            <td>التزويد الليلي</td>
+                            <td>82</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">أدنى مقطوعية للاستهلاك الشهري</th>
+                        </tr>
+                        <tr>
+                            <td>المستهلكون الاعتياديون </td>
+                            <td>1.75</td>
+                        </tr>
+                        <tr>
+                            <td> باقي المستهلكين </td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="default">
+                <p>اذا لم تدخل عدد الساعات و الايام و التعرفة ستكون القيمة التلقائية كالتالي : <br>
+                    <ul>
+                        <li>الساعات : 8 ساعات</li>
+                        <li>الايام : 30 يوم </li>
+                        <li>التعرفة : 50 فلس / كيلو واط * ساعة</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="cost">
+        <div class="container">
+            <div class="money">
+                <h2>إحسب التكلفة</h2>
+                <form onsubmit="event.preventDefault(); calculateResult();">
+                    <label for="device">أدخل مقدار استهلاك الجهاز للطاقة (كيلو واط/ساعة):</label>
+                    <input type="number" id="device" placeholder="e.g. 0.75" step="0.00001" required><br>
+                    <label for="hours">أدخل وقت الاستخدام المقدر بالساعات:</label>
+                    <input type="number" id="hours" placeholder="e.g. 5.5" step="0.00001"><br>
+                    <label for="days">أدخل عدد الأيام التي سيتم استخدام الجهاز فيها:</label>
+                    <input type="number" id="days" placeholder="e.g. 5" step="0.00001"><br>
+                    <label for="tariff">أدخل تعرفة الكهرباء :</label>
+                    <input type="number" id="tariff" placeholder="e.g. 0.15" step="0.00001"><br>
+                    <button type="submit">إحسب</button>
+                    <p id="result"></p>
+                </form>
+            </div>
+            <div class="watt">
+                <h2>تحويل من واط إلى كيلو واط والعكس</h2>
+                <form onsubmit="event.preventDefault();">
+                    <label for="only-watt">أدخل القيمة بالواط :</label>
+                    <input type="number" id="only-watt" placeholder="e.g. 1000" step="0.01"><br>
+                    <button type="button" onclick="convertWattsToKilowatts()">حول إلى كيلو واط</button><br><br>
+                    <label for="kw">أدخل القيمة بالكيلو واط:</label>
+                    <input type="number" id="kw" placeholder="e.g. 1.5" step="0.01"><br>
+                    <button type="button" onclick="convertKilowattsToWatts()">حول إلى واط</button><br>
+                </form>
+                <p id="conversion-result"></p>
+            </div>
+        </div>
+    </div>
+    <div class="footer" id="register">
+        <div class="container">
+            <h1 class="text">هيا بنا لنبدأ ؟</h1>
+            <a href="login">تسجيل الدخول</a>
+            <a href="register">التسجيل</a>
+            <div>&copy; فريق عمل why power 2024</div>
+        </div>
+    </div>
+</body>
+</html>

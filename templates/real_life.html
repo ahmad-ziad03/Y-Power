@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Electricity Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            padding: 20px;
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            background-color: #f3f4f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            --main-color: #2196F3;
+            --transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Start Header */
+        .header {
+            background-color: white;
+            box-shadow: 0 0 10px #ddd;
+            position: relative;
+            width: 100%;
+            margin: -20px;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .header .container .logo .image {
+            width: fit-content;
+            height: fit-content;
+        }
+
+        .header .container .logo .image img {
+            width: 100px;
+            height: 73px;
+        }
+
+        @media (max-width:767px) {
+            .header .container .logo {
+                width: 100%;
+                height: 70px;
+            }
+
+            .header .container .main-nav {
+                margin: auto;
+            }
+        }
+
+        .header .container .main-nav {
+            display: flex;
+        }
+
+        .header .container .main-nav > li > a {
+            display: flex;
+            justify-self: center;
+            align-items: center;
+            height: 76px;
+            position: relative;
+            color: black;
+            padding: 0 30px;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        @media (max-width:767px) {
+            .header .container .main-nav > li > a {
+                padding: 10px;
+                font-size: 14px;
+                height: 40px;
+
+            }
+        }
+
+        .header .container .main-nav > li > a::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background-color: var(--main-color);
+            top: 0;
+            left: -100%;
+            transition: var(--transition);
+        }
+
+        .header .container .main-nav > li > a:hover {
+            color: var(--main-color);
+            background-color: #fafafa;
+        }
+
+        .header .container .main-nav > li > a:hover::before {
+            left: 0;
+        }
+        /* End Header */
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        #myChart {
+            width: 1400px; /* العرض المطلوب */
+            height: 700px; /* الارتفاع المطلوب */
+            margin: auto;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <a href="" class="logo">
+                <div class="image"><img src="../static/img/logo 2.png" alt=""></div>
+            </a>
+            <ul class="main-nav">
+                <li><a href="home-english">Home</a></li>
+                <li><a href="tips-english">Tips</a></li>
+                <li><a href="calc-english">Calculator</a></li>
+                <li><a href="life">Simulation Life</a></li>
+            </ul>
+        </div>
+    </div>
+    <h1>Electricity Usage Monitor</h1>
+    <canvas id="myChart"></canvas>
+    <div id="loadingMessage" class="loading">Loading data...</div>
+
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Current (A)',
+                    data: [],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderWidth: 2,
+                    pointRadius: 5,
+                    pointBackgroundColor: 'rgba(75, 192, 192, 1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true, /* الحفاظ على نسبة العرض إلى الارتفاع */
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time',
+                            font: { size: 14 },
+                            color: '#333'
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 45,
+                            font: { size: 12 },
+                            color: '#333'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Current (A)',
+                            font: { size: 14 },
+                            color: '#333'
+                        },
+                        ticks: {
+                            font: { size: 12 },
+                            color: '#333'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItem) {
+                                return tooltipItem[0].label;
+                            },
+                            label: function(tooltipItem) {
+                                return tooltipItem.raw + ' A';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function fetchData() {
+            fetch('/data')
+                .then(response => response.json())
+                .then(data => {
+                    const labels = data.map(item => item.timestamp);
+                    const values = data.map(item => item.current);
+
+                    myChart.data.labels = labels;
+                    myChart.data.datasets[0].data = values;
+                    myChart.update();
+
+                    document.getElementById('loadingMessage').style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    document.getElementById('loadingMessage').textContent = 'Failed to load data. Please try again.';
+                });
+        }
+
+        setInterval(fetchData, 1000);
+    </script>
+</body>
+</html>

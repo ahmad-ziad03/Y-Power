@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="static/clac.css">
+    <link rel="stylesheet" href="static/normalize.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <script>
+        function calculateResult() {
+            // Get input values
+            const power = document.getElementById("device").value;
+            const hours = document.getElementById("hours").value;
+            const days = document.getElementById("days").value;
+            const tariff = document.getElementById("tariff").value;
+
+            // Ensure the values are numbers (decimals allowed)
+            const powerNum = parseFloat(power);
+            const hoursNum = parseFloat(hours) || 8;
+            const daysNum = parseFloat(days) || 30;
+            const tariffNum = parseFloat(tariff)/1000 || 0.05;
+
+            // Multiply inputs and double the result
+            const result = powerNum * hoursNum * daysNum * tariffNum;
+
+            // Display the result
+            document.getElementById("result").textContent = "Result: " + result.toFixed(3) + " JD"; // Limit decimals to 2 places
+        }
+
+        function convertWattsToKilowatts() {
+            // Get the value in watts
+            const watts = document.getElementById("only-watt").value;
+
+            // Convert watts to kilowatts (1 kW = 1000 W)
+            const result = parseFloat(watts) / 1000;
+
+            // Display the result
+            if (!isNaN(result)) {
+                document.getElementById("conversion-result").textContent = `${watts} W = ${result.toFixed(3)} kW`;
+            } else {
+                document.getElementById("conversion-result").textContent = "Please enter a valid number in watts.";
+            }
+        }
+
+        function convertKilowattsToWatts() {
+            // Get the value in kilowatts
+            const kilowatts = document.getElementById("kw").value;
+
+            // Convert kilowatts to watts (1 kW = 1000 W)
+            const result = parseFloat(kilowatts) * 1000;
+
+            // Display the result
+            if (!isNaN(result)) {
+                document.getElementById("conversion-result").textContent = `${kilowatts} kW = ${result.toFixed(0)} W`;
+            } else {
+                document.getElementById("conversion-result").textContent = "Please enter a valid number in kilowatts.";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <a href="" class="logo">
+                <div class="image"><img src="../static/img/logo 2.png" alt=""></div>
+            </a>
+            <ul class="main-nav">
+                <li><a href="home-english">home</a></li>
+                <li><a href="tips-english">tips</a></li>
+                <li><a href="#register">log-in & register</a></li>
+                <li><a href="calc-arabic"> العربية</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="introduction" id="intro">
+        <div class="special-heading">
+            <h1>Purpose</h1>
+        </div>
+        <div class="container">
+            <div class="text">
+                <p>This calculator is designed to help users estimate the 
+                    approximate cost of electricity consumed by their devices. 
+                    By entering details such as the device's power consumption and usage 
+                    duration, users can gain a clearer understanding 
+                    of their energy expenses. This tool aims to promote energy awareness, 
+                    enabling users to make informed decisions about their electricity consumption 
+                    and identify opportunities to save on energy costs.</p>
+            </div>
+        </div>
+    </div>
+    <div class="cap">
+        <div class="container">
+            <p>electricity tariff costs (fils/KW * H):</p>
+        </div>
+    </div>
+    <div class="instractions">
+        <div class="container">
+            <div class="table">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">New home electricity tariff (supported)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>from 1-300 KW*H monthly</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>from 301-600 KW*H monthly</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>more than 600 KW*H monthly</td>
+                            <td>200</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">New home electricity tariff (unsupported)</th>
+                        </tr>
+                        <tr>
+                            <td>from 1-1000 KW*H monthly</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>from than 1000 KW*H monthly</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Home service meter tariff</th>
+                        </tr>
+                        <tr>
+                            <td>from 1-300 KW*H monthly</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>from 301-600 KW*H monthly</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>more than 600 KW*H monthly</td>
+                            <td>200</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Commercial service meter tariff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>from 1-2000 KW*H monthly</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>more than 2000 KW*H monthly</td>
+                            <td>152</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Commercial Subscriber Tariff</th>
+                        </tr>
+                        <tr>
+                            <td>from 1-2000 KW*H monthly</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>more than 2000 KW*H monthly</td>
+                            <td>152</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Small industrialists tariff</th>
+                        </tr>
+                        <tr>
+                            <td>from 1-10000 KW*H monthly</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <td>more than 10000 KW*H monthly</td>
+                            <td>68</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Tariff for medium industrial subscribers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Industrial Medium (Peak Time)</td>
+                            <td>79</td>
+                        </tr>
+                        <tr>
+                            <td>Industrial Medium (Partial Peak)</td>
+                            <td>69</td>
+                        </tr>
+                        <tr>
+                            <td>Medium Industrial (off-peak)</td>
+                            <td>59</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Agriculture</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Daytime supply</td>
+                            <td>55</td>
+                        </tr>
+                        <tr>
+                            <td>Night supply</td>
+                            <td>49</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Hotels</th>
+                        </tr>
+                        <tr>
+                            <td>Daytime supply</td>
+                            <td>82</td>
+                        </tr>
+                        <tr>
+                            <td>Night supply</td>
+                            <td>82</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Minimum monthly consumption</th>
+                        </tr>
+                        <tr>
+                            <td>Regular consumers</td>
+                            <td>1.75</td>
+                        </tr>
+                        <tr>
+                            <td>Other consumers</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="default">
+                <p>if you didn't enter the days and hours and tariff the default values will be : <br>
+                    <ul>
+                        <li>hours : 8 hours</li>
+                        <li>days : 30 days</li>
+                        <li>tariff : 50 fils/KW * H</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="cost">
+        <div class="container">
+            <div class="money">
+                <h2>Calculate the cost</h2>
+                <form onsubmit="event.preventDefault(); calculateResult();">
+                    <label for="device">Enter the amount of energy the device consumes. (KW*H):</label>
+                    <input type="number" id="device" placeholder="e.g. 0.75" step="0.00001" required><br>
+                    <label for="hours">Enter the estimated usage time in hours:</label>
+                    <input type="number" id="hours" placeholder="e.g. 5.5" step="0.00001"><br>
+                    <label for="days">Enter the number of days that the device will be used on:</label>
+                    <input type="number" id="days" placeholder="e.g. 5" step="0.00001"><br>
+                    <label for="tariff">enter your electricity tariff:</label>
+                    <input type="number" id="tariff" placeholder="e.g. 0.15" step="0.00001"><br>
+                    <button type="submit">Calculate</button>
+                    <p id="result"></p>
+                </form>
+            </div>
+            <div class="watt">
+                <h2>Convert from watts to kilowatts and vice versa</h2>
+                <form onsubmit="event.preventDefault();">
+                    <label for="only-watt">Enter the value in watts:</label>
+                    <input type="number" id="only-watt" placeholder="e.g. 1000" step="0.01"><br>
+                    <button type="button" onclick="convertWattsToKilowatts()">Convert to kW</button><br><br>
+                    <label for="kw">Enter the value in kilowatts:</label>
+                    <input type="number" id="kw" placeholder="e.g. 1.5" step="0.01"><br>
+                    <button type="button" onclick="convertKilowattsToWatts()">Convert to W</button><br>
+                </form>
+                <p id="conversion-result"></p>
+            </div>
+        </div>
+    </div>
+    <div class="footer" id="register">
+        <div class="container">
+            <h1 class="text">let's get started</h1>
+            <a href="login">log in</a>
+            <a href="register">register</a>
+            <div>&copy; why power team 2024</div>
+        </div>
+    </div>
+</body>
+</html>
